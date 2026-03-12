@@ -1,0 +1,395 @@
+<&- include("templates/navbar.ejs",{titulo: "Contacto"})%>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="banner">
+    <h1></h1>
+</header>
+<canvas id="dynamicCanvas"></canvas>
+<link rel="stylesheet" href="/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300&display=swap" rel="stylesheet">
+
+<div class="carousel">
+    <img class="slide active" src="/img/foto.jpeg">
+    <img class="slide" src="/img/puente.jpg">
+    <img class="slide" src="https://oem.com.mx/elsoldesanjuandelrio/img/28677799/1772280926/BASE_LANDSCAPE/1200/image.webp">
+    <img class="slide" src="https://i0.wp.com/foodandpleasure.com/wp-content/uploads/2023/07/san-juan-del-rio-gobmex2.jpeg?fit=1280%2C853&ssl=1">
+    <img class="slide" src="/img/imagen1.jpg">
+
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+
+    </div>
+    <div class="carousel-content">
+    <h2>Explora nuestro contenido</h2>
+    <p>Consulta rutas y comercios fácilmente.</p>
+</div>
+</div>
+<div class="botones-principales">
+    <div class="card-principal">
+        <div class="info">
+            <h2><i class="fa-solid fa-bag-shopping"></i> VENTAS</h2>  
+        </div>
+        <a href="/ventas" class="btn-principal">
+            <i class="fa-solid fa-magnifying-glass"></i> Consultar</a>
+    </div>
+
+    <div class="card-principal">
+        <div class="info">
+            <h2><i class="fa-solid fa-route"></i> RUTAS</h2>
+        </div>
+       <a href="/rutas" class="btn-principal">
+            <i class="fa-solid fa-magnifying-glass"></i> Consultar</a>
+</div>
+
+<section class="seccion-recomendaciones">
+    <h2 class="titulo-seccion">RECOMENDACIONES</h2>
+    <div class="grid-recomendaciones">
+
+        <div class="feature">
+            <div class="icono">🚌</div>
+            <h3>Locales y servicios cerca de tus rutas</h3>
+            <p>Todo lo que necesitas saber sobre los locales disponibles cerca de las rutas más importantes</p>
+            <a href="/ventas" class="btn-feature">Consultar</a>
+        </div>
+
+        <div class="feature">
+            <div class="icono">🎓</div>
+            <h3>Ruta Universidad</h3>
+            <p>Conecta colonias con universidades y escuelas principales.</p>
+            <a href="/rutas" class="btn-feature">Consultar</a>
+        </div>
+
+        <div class="feature">
+            <div class="icono">🏭</div>
+            <h3>Planea mejor tu trayecto</h3>
+            <p>Aprovecha las rutas recomendadas para planear tus viajes diarios: ya sea para ir al trabajo, la escuela o hacer compras, elige la ruta ideal y ahorra tiempo.</p>
+            <a href="/rutas" class="btn-feature">Consultar</a>
+        </div>
+
+    </div>
+</section>
+<section class="comentarios-section">
+    <h2>COMENTARIOS</h2>
+
+    <!-- escrbir comentarios -->
+    <div class="form-modern">
+        <input type="text" id="nuevoComentario" placeholder="Escribe un comentario...">
+        <button onclick="agregarComentario()">Enviar</button>
+    </div>
+    <div class="lista-comentarios" id="listaComentarios">
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="/img/usuario.png" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Leo</span>
+                        <span class="tiempo">Hace un momento</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">Hola, me gustaría saber más de su trabajo</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+            <div class="respuestas">
+                <div class="comentario-item respuesta">
+                    <img src="/img/usuario.png" class="avatar-modern">
+                    <div class="contenido-comentario">
+                        <div class="header-comentario">
+                            <span class="nombre-modern">Ángel</span>
+                            <span class="tiempo">Hace 1 mes</span>
+                            <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                        </div>
+                        <p class="texto-modern">
+                            Tengo una duda respecto a las rutas
+                        </p>
+                        <div class="acciones-modern">
+                            <span onclick="responderComentario(this)">↩ Responder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="comentario-card">
+        <div class="comentario-item">
+            <img src="https://i.pravatar.cc/60" class="avatar-modern">
+            <div class="contenido-comentario">
+                <div class="header-comentario">
+                    <span class="nombre-modern">Luis</span>
+                    <span class="tiempo">Hace 5 minutos</span>
+                    <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                </div>
+                <p class="texto-modern">Me gustó mucho la sección de rutas, encontré una que pasa cerca de mi colonia.</p>
+                <div class="acciones-modern">
+                    <span onclick="responderComentario(this)">↩ Responder</span>
+                </div>
+            </div>
+        </div>
+        <div class="respuestas">
+            <div class="comentario-item respuesta">
+                <img src="https://i.pravatar.cc/61" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Admin</span>
+                        <span class="tiempo">Hace 2 minutos</span>
+                    </div>
+                    <p class="texto-modern">
+                        Gracias por tu comentario, seguiremos agregando más rutas.
+                    </p>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="https://i.pravatar.cc/62" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Sofía</span>
+                        <span class="tiempo">Hace 10 minutos</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">Sería muy útil que agregaran también los horarios de las rutas.</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="https://i.pravatar.cc/63" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Carlos</span>
+                        <span class="tiempo">Hace 20 minutos</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">Encontré varios locales cerca de mi ruta gracias a esta página.</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="https://i.pravatar.cc/64" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Ana</span>
+                        <span class="tiempo">Hace 40 minutos</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">La interfaz está muy bonita y es fácil de usar.</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="https://i.pravatar.cc/65" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Pedro</span>
+                        <span class="tiempo">Hace 1 hora</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">Me gustaría ver un mapa interactivo con todas las rutas.</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="https://i.pravatar.cc/67" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">María</span>
+                        <span class="tiempo">Hace 3 horas</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">La sección de ventas está muy útil para encontrar negocios cerca.</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="comentario-card">
+            <div class="comentario-item">
+                <img src="https://i.pravatar.cc/68" class="avatar-modern">
+                <div class="contenido-comentario">
+                    <div class="header-comentario">
+                        <span class="nombre-modern">Jorge</span>
+                        <span class="tiempo">Hace 5 horas</span>
+                        <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                    </div>
+                    <p class="texto-modern">Me gustaría que también mostraran paradas importantes de cada ruta.</p>
+                    <div class="acciones-modern">
+                        <span onclick="responderComentario(this)">↩ Responder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div id="mensajeConfirmacion" class="mensaje-confirmacion"> 
+    <div class="modal-contenido">
+        <p>¿Seguro que quieres eliminar este comentario?</p>
+        <div class="modal-botones">
+            <button id="btnCancelar">Cancelar</button>
+            <button id="btnEliminar">Eliminar</button>
+        </div>
+    </div>
+</div>
+<script src="/script.js"></script>
+<script>
+//fondo animado de bubujitas//
+const canvas = document.getElementById('dynamicCanvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+const particles = [];
+const numParticles = 50;
+const colors = ['#FFD600','#FF9800','#FFA500','#FFC107','#FFF176'];
+for(let i=0;i<numParticles;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    radius: 5 + Math.random()*8,
+    angle: Math.random()*Math.PI*2,
+    speed: 0.3 + Math.random()*0.7,
+    color: colors[Math.floor(Math.random()*colors.length)]
+  });
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x += Math.cos(p.angle)*p.speed;
+    p.y += Math.sin(p.angle)*p.speed;
+
+    if(p.x < 0) p.x = canvas.width;
+    if(p.x > canvas.width) p.x = 0;
+    if(p.y < 0) p.y = canvas.height;
+    if(p.y > canvas.height) p.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fillStyle = hexToRgba(p.color,0.4);
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+function hexToRgba(hex,alpha){
+  hex = hex.replace('#','');
+  const bigint = parseInt(hex,16);
+  const r = (bigint>>16)&255;
+  const g = (bigint>>8)&255;
+  const b = bigint&255;
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+drawParticles();
+</script>
+
+<script>
+    let comentarioSeleccionado=null;
+//funciones para los comentarios
+function agregarComentario() {
+    const input = document.getElementById("nuevoComentario");
+    const texto = input.value.trim();
+    if (texto === "") return;
+    // Crear tarjeta completa
+    const nuevo = document.createElement("div");
+    nuevo.classList.add("comentario-card");
+    nuevo.innerHTML = `
+        <div class="comentario-item">
+            <img src="https://i.pravatar.cc/52" class="avatar-modern">
+            <div class="contenido-comentario">
+                <div class="header-comentario">
+                    <span class="nombre-modern">Usuario</span>
+                    <span class="tiempo">Hace un momento</span>
+                    <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                </div>
+                <p class="texto-modern">${texto}</p>
+                <div class="acciones-modern">
+                    <span onclick="responderComentario(this)">↩ Responder</span>
+                </div>
+            </div>
+        </div>
+        <div class="respuestas"></div>
+    `;
+    if (comentarioSeleccionado) {
+        // Buscar la tarjeta correcta
+        const card = comentarioSeleccionado.closest(".comentario-card");
+        const contenedorRespuestas = card.querySelector(".respuestas");
+        // Crear SOLO el comentario interno (respuesta)
+        const respuesta = document.createElement("div");
+        respuesta.classList.add("comentario-item", "respuesta");
+        respuesta.innerHTML = `
+            <img src="https://i.pravatar.cc/53" class="avatar-modern">
+            <div class="contenido-comentario">
+                <div class="header-comentario">
+                    <span class="nombre-modern">Usuario</span>
+                    <span class="tiempo">Hace un momento</span>
+                    <span class="eliminar" onclick="eliminarComentario(this)">🗑</span>
+                </div>
+                <p class="texto-modern">${texto}</p>
+            </div>
+        `;
+        contenedorRespuestas.appendChild(respuesta);
+        comentarioSeleccionado = null;
+    } else {
+        document.getElementById("listaComentarios").prepend(nuevo);
+    }
+    input.value = "";
+}
+function responderComentario(elemento) {
+    const input = document.getElementById("nuevoComentario");
+    comentarioSeleccionado = elemento.closest(".comentario-item");
+    const nombre = comentarioSeleccionado
+        .querySelector(".nombre-modern")
+        .textContent;
+    input.value = "@" + nombre + " ";
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+}
+//aviso de eliminar
+let comentarioAEliminar = null
+function eliminarComentario(elemento){
+    comentarioAEliminar = elemento.closest(".comentario-item");
+    document.getElementById("mensajeConfirmacion").classList.add("activo");
+}
+document.getElementById("btnCancelar").onclick = function(){
+    document.getElementById("mensajeConfirmacion").classList.remove("activo");
+}
+document.getElementById("btnEliminar").onclick = function(){
+    if(comentarioAEliminar){
+        comentarioAEliminar.remove();
+    }
+    document.getElementById("mensajeConfirmacion").classList.remove("activo");
+}
+</script>
+</div>
+</body>
+</html>

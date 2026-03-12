@@ -1,0 +1,556 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffe35a;
+}
+.header {
+    text-align: center;
+    padding: 35px;
+    background: #ffa500;
+    color: #222;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+/* ========================= */
+/* CARRUSEL  */
+.carousel {
+    max-width: 990px;
+    height: 60vh;
+    margin: 40px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+/* Slides */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+.slide.active {
+    opacity: 1;
+}
+/* Caja de texto */
+.carousel-content {
+    position: absolute;
+    top: 50%;
+    left: 60px;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.45);
+    color: white;
+    padding: 30px 35px;
+    max-width: 420px;
+    border-radius: 4px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.carousel-content h2 {
+    margin: 0 0 10px 0;
+    font-size: 32px;
+    font-weight: 600;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.carousel-content p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+/* Botón claro elegante */
+.btn-carousel {
+    background: #ffffff;
+    color: #333;
+    padding: 10px 22px;
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+}
+.btn-carousel:hover {
+    background: #ffa500;
+    color: white;
+}
+/* Flechas minimalistas */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.3);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.prev:hover, .next:hover {
+    background: rgba(0,0,0,0.6);
+}
+.prev { left: 15px; }
+.next { right: 15px; }
+/* Dots minimalistas */
+.dots {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+.dot {
+    height: 8px;
+    width: 8px;
+    margin: 0 4px;
+    background: rgba(255,255,255,0.6);
+    display: inline-block;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.dot.active {
+    background: white;
+}
+/*botonees principales*/
+.botones-principales{
+    max-width: 1000px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.card-principal{
+    background: white;
+    border-radius: 25px;
+    padding: 30px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    gap: 40px;
+}
+.card-principal:hover{
+    transform: translateY(-5px);
+    background: #ffa500;
+}
+.card-principal h2{
+    margin: 0;
+    color: #404242;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.card-principal p{
+    margin: 5px 0 0;
+    color: #7c8181;
+}
+/* botón consultar ventas y rutas */
+.btn-principal{
+    background: #e80404;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.btn-principal:hover{
+    background: #7c8181;
+    transform: scale(1.05);
+}
+/* SECCIONES */
+.seccion {
+    padding: 60px 40px;
+}
+.titulo-seccion{
+    text-align: center;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #333;
+    margin-top: 100px;
+    margin-bottom: 50px;
+    font-family: "Josefin Sans", sans-serif;
+    position: relative;
+}
+.grid-rutas {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+/* TARJETAS */
+.card-ruta {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-ruta:hover {
+    transform: translateY(-10px);
+    background: #ffe35a;
+}
+/* BOTÓN CONSULTAR */
+.btn-card {
+    margin-top: 15px;
+    background: #ffa500;
+    color: white;
+    padding: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.btn-card:hover {
+    background: #ffe35a;
+    color: #7c8181;
+    transform: scale(1.05);
+}
+/* RECOMENDACIONES */
+.recomendaciones {
+    text-align: center;
+}
+.grid-recomendaciones {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    
+}
+.feature {
+    max-width: 280px;
+    text-align: center;
+    transition: 0.3s;
+}
+.feature:hover {
+    transform: translateY(-8px);
+}
+.icono {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+.feature h3 {
+    color: #4b4e4e;
+    margin-bottom: 10px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.seccion-recomendaciones{
+    margin-bottom: 80px;
+}
+.feature p {
+    font-size: 20px;
+    color: #232323;
+    margin-bottom: 20px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+/* Botón de las recomendaciones */
+.btn-feature {
+    background: #ffa500;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.btn-feature:hover {
+    background: #7c8181;
+    transform: scale(1.05);
+}
+canvas#dynamicCanvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+body > *{
+    position: relative;
+    z-index: 2;
+}
+
+/*COMENTARIOS*/
+.comentarios-section{
+    padding: 60px 20px;
+    text-align: center;
+}
+.comentarios-section h2{
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: #333;
+    margin-bottom: 50px;
+    position: relative;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+/* TARJETAS PRINCIPALES */
+.lista-comentarios{
+    column-count: 3;
+    column-gap: 50px;
+    max-width: 1200px;
+    margin: auto;
+}
+/* CONTENEDOR DE CADA COMENTARIO */
+.comentario-card{
+    break-inside: avoid;
+    margin-bottom: 40px;
+    display: inline-block;
+    width: 100%;
+}
+/* TARJETA */
+.comentario-item{
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    width: 100%;
+}
+/* AVATAR */
+.avatar{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* CONTENIDO */
+.contenido-comentario{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.comentario-header{
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #5f6161;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    
+}
+
+.acciones{
+    margin-top: 10px;
+}
+
+.responder-btn{
+    background: none;
+    border: none;
+    color: orange;
+    cursor: pointer;
+}
+/* RESPUESTAS */
+.respuestas{
+    margin-top: 15px;
+    margin-left: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.respuestas .comentario-item{
+    width: 100%;
+    max-width: 280px;
+    background: #f9f9f9;
+}
+
+.comentario-item:hover{
+    transform: translateY(-6px);
+}
+.avatar-modern{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.header-comentario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.nombre-modern {
+    font-weight: bold;
+    color: #0f3b5f;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.tiempo {
+    color: gray;
+    font-size: 12px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.eliminar {
+    margin-left: auto;
+    cursor: pointer;
+    font-size: 30px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.texto-modern {
+    font-size: 14px;
+    color: #030303;
+    margin-bottom: 10px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+.acciones-modern span {
+    font-size: 13px;
+    color: #ffa500;
+    cursor: pointer;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.acciones-modern span:hover {
+    text-decoration: underline;
+}
+/* FORMULARIO */
+.form-modern {
+    display: flex;
+    align-items:center;
+    gap: 20px;
+    max-width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+.form-modern input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #f5f5f5;
+}
+/*botón enviar comentario*/
+.form-modern button {
+    background: #e80404;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.form-modern button:hover { 
+    background: #7c8181;
+}
+/*Mensaje de confirmación*/
+
+.mensaje-confirmacion{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.3s;
+}
+
+.mensaje-confirmacion.activo{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.modal-contenido{
+    background:white;
+    padding:25px 35px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-contenido p{
+    margin-bottom:20px;
+    font-size:16px;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.modal-botones{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.modal-botones button{
+    border:none;
+    padding:8px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    font-family: "Josefin Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+#btnCancelar{
+    background:#ccc;
+}
+
+#btnEliminar{
+    background:#e80404;
+    color:white;
+}
+.titulo-seccion{
+    margin-top: 105px;
+}
